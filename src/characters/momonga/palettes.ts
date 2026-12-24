@@ -1,6 +1,17 @@
 import type { PaletteId } from '../../shared/types';
 import type { PaletteColors } from '../types';
 
+/** Character colors shared by the desk sets, which only recolor the desk. */
+const CLASSIC_CHARACTER_COLORS = {
+  outline: '#381f1a',
+  fur: '#ffffff',
+  furShadow: '#eef3f9',
+  sky: '#bce7fa',
+  skyShade: '#9cd8f5',
+  nose: '#b6e4f9',
+  blush: '#fcbccb',
+};
+
 export const MOMONGA_PALETTES: Record<PaletteId, PaletteColors> = {
   'momonga-classic': {
     id: 'momonga-classic',
@@ -85,6 +96,66 @@ export const MOMONGA_PALETTES: Record<PaletteId, PaletteColors> = {
     keyLabel: '#251d3a',
     keyAccentLabel: '#ffffff',
     keyGlow: '#5eead4',
+  },
+  'matcha-garden': {
+    ...CLASSIC_CHARACTER_COLORS,
+    id: 'matcha-garden',
+    deskTop: '#a9cf9a',
+    deskRim: '#77a468',
+    mousepad: '#8fbd80',
+    mouseBody: '#fbfdf6',
+    keyboardFrame: '#dcebcf',
+    keyboardBorder: '#5f7d55',
+    keyCap: '#fdfef8',
+    keyAccent: '#7fb06f',
+    keyLabel: '#2f4230',
+    keyAccentLabel: '#ffffff',
+    keyGlow: '#fde68a',
+  },
+  'autumn-cafe': {
+    ...CLASSIC_CHARACTER_COLORS,
+    id: 'autumn-cafe',
+    deskTop: '#d9a77c',
+    deskRim: '#a8744c',
+    mousepad: '#c28d61',
+    mouseBody: '#fffaf2',
+    keyboardFrame: '#ecd6bd',
+    keyboardBorder: '#7d5338',
+    keyCap: '#fffaf0',
+    keyAccent: '#cf7a3f',
+    keyLabel: '#4a2e1f',
+    keyAccentLabel: '#ffffff',
+    keyGlow: '#fcd34d',
+  },
+  'starry-night': {
+    ...CLASSIC_CHARACTER_COLORS,
+    id: 'starry-night',
+    deskTop: '#3f4f86',
+    deskRim: '#28335f',
+    mousepad: '#33416f',
+    mouseBody: '#e8ecfb',
+    keyboardFrame: '#2c3763',
+    keyboardBorder: '#161d3b',
+    keyCap: '#e9edfb',
+    keyAccent: '#5f78c9',
+    keyLabel: '#1b2445',
+    keyAccentLabel: '#ffffff',
+    keyGlow: '#ffe28a',
+  },
+  'snowy-mint': {
+    ...CLASSIC_CHARACTER_COLORS,
+    id: 'snowy-mint',
+    deskTop: '#c3e8e4',
+    deskRim: '#86bdb9',
+    mousepad: '#a5d6d1',
+    mouseBody: '#ffffff',
+    keyboardFrame: '#e2f4f2',
+    keyboardBorder: '#5c8f8c',
+    keyCap: '#ffffff',
+    keyAccent: '#6dbfb6',
+    keyLabel: '#28494a',
+    keyAccentLabel: '#ffffff',
+    keyGlow: '#fda4af',
   },
 };
 

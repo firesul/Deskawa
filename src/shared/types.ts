@@ -4,13 +4,20 @@ export type PaletteId =
   | 'momonga-classic'
   | 'sakura-milk'
   | 'sky-soda'
-  | 'midnight-lavender';
+  | 'midnight-lavender'
+  | DeskSetId;
+export type DeskSetId = 'matcha-garden' | 'autumn-cafe' | 'starry-night' | 'snowy-mint';
+export type DeskBuddyId = 'none' | 'plant' | 'books' | 'moonLamp' | 'snowGlobe';
+export type AmbientId = 'none' | 'leaves' | 'autumnLeaves' | 'stars' | 'snow';
 export type EmoteId = 'auto' | 'smug' | 'happy' | 'crybaby';
 
 export interface PropsConfig {
   riceBowl: boolean;
   yellowCushion: boolean;
   sakuraPetals: boolean;
+  deskBuddy: DeskBuddyId;
+  mug: boolean;
+  ambient: AmbientId;
 }
 
 export interface SoundConfig {
@@ -76,6 +83,9 @@ export const DEFAULT_CONFIG: AppConfig = {
     riceBowl: false,
     yellowCushion: false,
     sakuraPetals: false,
+    deskBuddy: 'none',
+    mug: false,
+    ambient: 'none',
   },
   sound: {
     enabled: false,

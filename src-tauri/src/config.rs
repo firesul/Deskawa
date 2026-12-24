@@ -13,6 +13,9 @@ pub struct PropsConfig {
     pub rice_bowl: bool,
     pub yellow_cushion: bool,
     pub sakura_petals: bool,
+    pub desk_buddy: String,
+    pub mug: bool,
+    pub ambient: String,
 }
 
 impl Default for PropsConfig {
@@ -21,6 +24,9 @@ impl Default for PropsConfig {
             rice_bowl: false,
             yellow_cushion: false,
             sakura_petals: false,
+            desk_buddy: "none".to_string(),
+            mug: false,
+            ambient: "none".to_string(),
         }
     }
 }
@@ -137,8 +143,17 @@ impl AppConfig {
             self.paw_mode = "mouse-and-keyboard".to_string();
         }
         match self.palette.as_str() {
-            "momonga-classic" | "sakura-milk" | "sky-soda" | "midnight-lavender" => {}
+            "momonga-classic" | "sakura-milk" | "sky-soda" | "midnight-lavender"
+            | "matcha-garden" | "autumn-cafe" | "starry-night" | "snowy-mint" => {}
             _ => self.palette = "momonga-classic".to_string(),
+        }
+        match self.props.desk_buddy.as_str() {
+            "none" | "plant" | "books" | "moonLamp" | "snowGlobe" => {}
+            _ => self.props.desk_buddy = "none".to_string(),
+        }
+        match self.props.ambient.as_str() {
+            "none" | "leaves" | "autumnLeaves" | "stars" | "snow" => {}
+            _ => self.props.ambient = "none".to_string(),
         }
         self
     }
@@ -205,6 +220,9 @@ mod tests {
         assert!(!cfg.props.rice_bowl);
         assert!(!cfg.props.yellow_cushion);
         assert!(!cfg.props.sakura_petals);
+        assert_eq!(cfg.props.desk_buddy, "none");
+        assert!(!cfg.props.mug);
+        assert_eq!(cfg.props.ambient, "none");
         assert!(cfg.always_on_top);
         assert!(!cfg.click_through);
     }
@@ -218,6 +236,8 @@ mod tests {
         cfg.language = "fr".to_string();
         cfg.paw_mode = "invalid".to_string();
         cfg.palette = "unknown".to_string();
+        cfg.props.desk_buddy = "unknown".to_string();
+        cfg.props.ambient = "unknown".to_string();
 
         let clean = cfg.sanitized();
         assert!((clean.scale - 1.8).abs() < 1e-9);
@@ -226,6 +246,27 @@ mod tests {
         assert_eq!(clean.language, "es");
         assert_eq!(clean.paw_mode, "mouse-and-keyboard");
         assert_eq!(clean.palette, "momonga-classic");
+        assert_eq!(clean.props.desk_buddy, "none");
+        assert_eq!(clean.props.ambient, "none");
+    }
+
+    #[test]
+    fn desk_sets_survive_sanitizing() {
+        for (palette, buddy, ambient) in [
+            ("matcha-garden", "plant", "leaves"),
+            ("autumn-cafe", "books", "autumnLeaves"),
+            ("starry-night", "moonLamp", "stars"),
+            ("snowy-mint", "snowGlobe", "snow"),
+        ] {
+            let raw = format!(
+                r#"{{"palette":"{palette}","props":{{"deskBuddy":"{buddy}","mug":true,"ambient":"{ambient}"}}}}"#
+            );
+            let clean = serde_json::from_str::<AppConfig>(&raw).unwrap().sanitized();
+            assert_eq!(clean.palette, palette);
+            assert_eq!(clean.props.desk_buddy, buddy);
+            assert!(clean.props.mug);
+            assert_eq!(clean.props.ambient, ambient);
+        }
     }
 
     #[test]
@@ -237,6 +278,8 @@ mod tests {
         assert!(clean.mirror);
         assert!(clean.props.rice_bowl);
         assert!(!clean.props.sakura_petals);
+        assert_eq!(clean.props.desk_buddy, "none");
+        assert_eq!(clean.props.ambient, "none");
         assert_eq!(clean.palette, "momonga-classic");
     }
 }

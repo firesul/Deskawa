@@ -1,11 +1,14 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getMomongaPalette } from '../characters/momonga/palettes';
+import { DESK_SETS, isDeskSetActive } from '../shared/deskSets';
 import { STRINGS } from '../shared/i18n';
 import { SoundEngine } from '../shared/soundEngine';
 import {
   DEFAULT_CONFIG,
+  type AmbientId,
   type AppConfig,
+  type DeskBuddyId,
   type EmoteId,
   type Language,
   type PaletteId,
@@ -314,6 +317,27 @@ function buildAudioCard(t: (typeof STRINGS)['es']): HTMLElement {
 function buildAppearanceCard(t: (typeof STRINGS)['es']): HTMLElement {
   const wrapper = el('div');
 
+  const setsCard = makeCard(t.appearance.setsTitle);
+  const setsDesc = el('p', 'card-desc');
+  setsDesc.textContent = t.appearance.setsDesc;
+  const setsGrid = el('div', 'palette-grid');
+  for (const set of DESK_SETS) {
+    setsGrid.appendChild(
+      makePaletteButton(
+        set.palette,
+        t.appearance.palettes[set.palette],
+        isDeskSetActive(set, config),
+        () =>
+          commitConfig((d) => {
+            d.palette = set.palette;
+            d.props = { ...set.props };
+          }),
+      ),
+    );
+  }
+  setsCard.append(setsDesc, setsGrid);
+  wrapper.appendChild(setsCard);
+
   const palCard = makeCard(t.appearance.palette);
   const grid = el('div', 'palette-grid');
   const paletteIds: PaletteId[] = [
@@ -321,25 +345,20 @@ function buildAppearanceCard(t: (typeof STRINGS)['es']): HTMLElement {
     'sakura-milk',
     'sky-soda',
     'midnight-lavender',
+    'matcha-garden',
+    'autumn-cafe',
+    'starry-night',
+    'snowy-mint',
   ];
 
   for (const pid of paletteIds) {
-    const pal = getMomongaPalette(pid);
-    const btn = el('button', `palette-card ${config.palette === pid ? 'active' : ''}`);
-    const swatches = el('div', 'swatches');
-    for (const color of [pal.deskTop, pal.keyGlow, pal.sky]) {
-      const sw = el('span', 'swatch');
-      sw.style.backgroundColor = color;
-      swatches.appendChild(sw);
-    }
-    const name = el('span');
-    name.textContent = t.appearance.palettes[pid];
-    btn.append(swatches, name);
-    btn.onclick = () =>
-      void commitConfig((d) => {
-        d.palette = pid;
-      });
-    grid.appendChild(btn);
+    grid.appendChild(
+      makePaletteButton(pid, t.appearance.palettes[pid], config.palette === pid, () =>
+        commitConfig((d) => {
+          d.palette = pid;
+        }),
+      ),
+    );
   }
   palCard.appendChild(grid);
   wrapper.appendChild(palCard);
@@ -364,6 +383,8 @@ function buildAppearanceCard(t: (typeof STRINGS)['es']): HTMLElement {
       (checked) =>
         commitConfig((d) => {
           d.props.yellowCushion = checked;
+          // The cushion and the desk object share the same spot
+          if (checked) d.props.deskBuddy = 'none';
         }),
     ),
   );
@@ -375,6 +396,38 @@ function buildAppearanceCard(t: (typeof STRINGS)['es']): HTMLElement {
       (checked) =>
         commitConfig((d) => {
           d.props.sakuraPetals = checked;
+        }),
+    ),
+  );
+  propsCard.appendChild(
+    makeSwitchRow(t.appearance.mug, t.appearance.mugDesc, config.props.mug, (checked) =>
+      commitConfig((d) => {
+        d.props.mug = checked;
+      }),
+    ),
+  );
+  propsCard.appendChild(
+    makeSelectRow<DeskBuddyId>(
+      t.appearance.deskBuddy,
+      t.appearance.deskBuddyDesc,
+      t.appearance.deskBuddies,
+      config.props.deskBuddy,
+      (value) =>
+        commitConfig((d) => {
+          d.props.deskBuddy = value;
+          if (value !== 'none') d.props.yellowCushion = false;
+        }),
+    ),
+  );
+  propsCard.appendChild(
+    makeSelectRow<AmbientId>(
+      t.appearance.ambient,
+      t.appearance.ambientDesc,
+      t.appearance.ambients,
+      config.props.ambient,
+      (value) =>
+        commitConfig((d) => {
+          d.props.ambient = value;
         }),
     ),
   );
@@ -548,6 +601,53 @@ function makeCard(title: string): HTMLElement {
   h.textContent = title;
   card.appendChild(h);
   return card;
+}
+
+function makePaletteButton(
+  paletteId: PaletteId,
+  labelText: string,
+  active: boolean,
+  onSelect: () => void,
+): HTMLElement {
+  const pal = getMomongaPalette(paletteId);
+  const btn = el('button', `palette-card ${active ? 'active' : ''}`);
+  const swatches = el('div', 'swatches');
+  for (const color of [pal.deskTop, pal.keyGlow, pal.sky]) {
+    const sw = el('span', 'swatch');
+    sw.style.backgroundColor = color;
+    swatches.appendChild(sw);
+  }
+  const name = el('span');
+  name.textContent = labelText;
+  btn.append(swatches, name);
+  btn.onclick = onSelect;
+  return btn;
+}
+
+function makeSelectRow<T extends string>(
+  labelText: string,
+  descText: string,
+  options: Record<T, string>,
+  value: T,
+  onChange: (value: T) => void,
+): HTMLElement {
+  const row = el('div', 'row');
+  const info = el('div', 'row-info');
+  const label = el('span', 'row-label');
+  label.textContent = labelText;
+  const desc = el('span', 'row-desc');
+  desc.textContent = descText;
+  info.append(label, desc);
+
+  const select = el('select', 'select');
+  select.setAttribute('aria-label', labelText);
+  for (const id of Object.keys(options) as T[]) {
+    select.add(new Option(options[id], id, false, id === value));
+  }
+  select.onchange = () => onChange(select.value as T);
+
+  row.append(info, select);
+  return row;
 }
 
 function makeSwitchRow(

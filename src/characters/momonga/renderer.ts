@@ -1,4 +1,5 @@
 import type { AppConfig, EmoteId, InputEventPayload } from '../../shared/types';
+import { drawAmbient, drawDeskBuddy, drawMug } from '../../scene/deskProps';
 import type { CharacterRenderer, PaletteColors } from '../types';
 import { getMomongaPalette } from './palettes';
 import {
@@ -54,6 +55,7 @@ export class MomongaCharacter implements CharacterRenderer {
     if (config.props.sakuraPetals) {
       drawSakuraBackdrop(ctx, s, palette);
     }
+    drawAmbient(ctx, config.props.ambient, s.time, palette);
 
     // 2. Fluffy sky-blue tail (borderless fluff + radial fur tick marks)
     drawFluffyTail(ctx, s, palette, headOffsetY);
@@ -62,6 +64,7 @@ export class MomongaCharacter implements CharacterRenderer {
     if (config.props.yellowCushion) {
       drawYellowCushion(ctx, palette);
     }
+    drawDeskBuddy(ctx, config.props.deskBuddy, s.time, palette);
 
     // 4. Optional rice bowl behind right side of desk
     if (config.props.riceBowl) {
@@ -76,6 +79,9 @@ export class MomongaCharacter implements CharacterRenderer {
 
     // 7. Mousepad & white mouse (moves subtly with cursor)
     drawMouseAndPad(ctx, s, palette);
+    if (config.props.mug) {
+      drawMug(ctx, s.time, palette);
+    }
 
     // 8. Perspective inverted compact keyboard with cyan/mint key glow
     drawKeyboard(ctx, s, palette, config.mirror);

@@ -1,4 +1,4 @@
-import type { Language, PaletteId } from './types';
+import type { AmbientId, DeskBuddyId, Language, PaletteId } from './types';
 
 export interface I18nStrings {
   appTitle: string;
@@ -44,6 +44,8 @@ export interface I18nStrings {
   };
   appearance: {
     title: string;
+    setsTitle: string;
+    setsDesc: string;
     palette: string;
     palettes: Record<PaletteId, string>;
     propsTitle: string;
@@ -53,6 +55,14 @@ export interface I18nStrings {
     yellowCushionDesc: string;
     sakuraPetals: string;
     sakuraPetalsDesc: string;
+    deskBuddy: string;
+    deskBuddyDesc: string;
+    deskBuddies: Record<DeskBuddyId, string>;
+    mug: string;
+    mugDesc: string;
+    ambient: string;
+    ambientDesc: string;
+    ambients: Record<AmbientId, string>;
   };
   audio: {
     title: string;
@@ -123,12 +133,18 @@ export const STRINGS: Record<Language, I18nStrings> = {
     },
     appearance: {
       title: 'Paleta y Props Decorativos',
+      setsTitle: 'Sets de escritorio',
+      setsDesc: 'Cambia de una vez la paleta y todos los props. Después puedes ajustar cada uno por separado.',
       palette: 'Paleta de colores',
       palettes: {
         'momonga-classic': 'Momonga Clásico',
         'sakura-milk': 'Sakura Milk',
         'sky-soda': 'Sky Soda',
         'midnight-lavender': 'Lavanda Nocturna',
+        'matcha-garden': 'Jardín Matcha',
+        'autumn-cafe': 'Café de Otoño',
+        'starry-night': 'Noche Estrellada',
+        'snowy-mint': 'Menta Nevada',
       },
       propsTitle: 'Props opcionales alrededor del escritorio',
       riceBowl: 'Bowl de arroz',
@@ -137,6 +153,26 @@ export const STRINGS: Record<Language, I18nStrings> = {
       yellowCushionDesc: 'Cojín dorado detrás del lado izquierdo',
       sakuraPetals: 'Pétalos de sakura',
       sakuraPetalsDesc: 'Flores y pétalos suaves cayendo detrás de Momonga',
+      deskBuddy: 'Objeto de escritorio',
+      deskBuddyDesc: 'Detrás del lado izquierdo (ocupa el lugar del cojín)',
+      deskBuddies: {
+        none: 'Ninguno',
+        plant: 'Planta',
+        books: 'Libros y calabaza',
+        moonLamp: 'Lámpara de luna',
+        snowGlobe: 'Bola de nieve',
+      },
+      mug: 'Taza caliente',
+      mugDesc: 'Taza con vapor a la derecha del teclado',
+      ambient: 'Ambiente',
+      ambientDesc: 'Partículas animadas detrás del escritorio',
+      ambients: {
+        none: 'Ninguno',
+        leaves: 'Hojas verdes',
+        autumnLeaves: 'Hojas de otoño',
+        stars: 'Estrellas',
+        snow: 'Nieve',
+      },
     },
     audio: {
       title: 'Efectos de Sonido',
@@ -205,12 +241,18 @@ export const STRINGS: Record<Language, I18nStrings> = {
     },
     appearance: {
       title: 'Palette & Decorative Props',
+      setsTitle: 'Desk sets',
+      setsDesc: 'Switches the palette and every prop at once. You can still adjust each one afterwards.',
       palette: 'Color palette',
       palettes: {
         'momonga-classic': 'Momonga Classic',
         'sakura-milk': 'Sakura Milk',
         'sky-soda': 'Sky Soda',
         'midnight-lavender': 'Midnight Lavender',
+        'matcha-garden': 'Matcha Garden',
+        'autumn-cafe': 'Autumn Café',
+        'starry-night': 'Starry Night',
+        'snowy-mint': 'Snowy Mint',
       },
       propsTitle: 'Optional desk props',
       riceBowl: 'Rice bowl',
@@ -219,6 +261,26 @@ export const STRINGS: Record<Language, I18nStrings> = {
       yellowCushionDesc: 'Golden cushion tucked behind the left side',
       sakuraPetals: 'Sakura petals',
       sakuraPetalsDesc: 'Blossoms and gently drifting petals behind Momonga',
+      deskBuddy: 'Desk object',
+      deskBuddyDesc: 'Behind the left side (takes the place of the cushion)',
+      deskBuddies: {
+        none: 'None',
+        plant: 'Plant',
+        books: 'Books and pumpkin',
+        moonLamp: 'Moon lamp',
+        snowGlobe: 'Snow globe',
+      },
+      mug: 'Hot mug',
+      mugDesc: 'Steaming mug to the right of the keyboard',
+      ambient: 'Ambience',
+      ambientDesc: 'Animated particles behind the desk',
+      ambients: {
+        none: 'None',
+        leaves: 'Green leaves',
+        autumnLeaves: 'Autumn leaves',
+        stars: 'Stars',
+        snow: 'Snow',
+      },
     },
     audio: {
       title: 'Sound Effects',

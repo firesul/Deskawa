@@ -16,8 +16,9 @@ Momonga acompaña tu escritorio en tiempo real: su patita izquierda sigue tu cur
   * *Mouse + Teclado (Clásico)*: pata izquierda fija en el mouse y pata derecha en el teclado.
   * *Dos patas en teclado*: ambas patas ayudan al escribir y vuelven al mouse cuando lo mueves.
 * **Personalización y props opcionales**:
-  * 4 paletas de colores (*Momonga Clásico*, *Sakura Milk*, *Sky Soda*, *Lavanda Nocturna*).
-  * Props decorativos opcionales: *Bowl de arroz*, *Cojín / pan amarillo* y *Pétalos de sakura*.
+  * 4 sets de escritorio de un clic (*Jardín Matcha*, *Café de Otoño*, *Noche Estrellada*, *Menta Nevada*), cada uno con su paleta, objeto y ambiente animado.
+  * 8 paletas de colores (*Momonga Clásico*, *Sakura Milk*, *Sky Soda*, *Lavanda Nocturna* y las 4 de los sets).
+  * Props decorativos opcionales: *Bowl de arroz*, *Cojín / pan amarillo*, *Pétalos de sakura*, *Taza caliente*, *Objeto de escritorio* (planta, libros, lámpara de luna o bola de nieve) y *Ambiente* (hojas, estrellas o nieve).
   * Modo espejo horizontal, tamaño escalable (`50%–180%`), opacidad (`20%–100%`), *Always on top* y *Click-through* (penetración de mouse).
 * **Extras e idioma**:
   * Sonidos suaves de teclado y clic sintetizados localmente con Web Audio API (desactivados por defecto).
