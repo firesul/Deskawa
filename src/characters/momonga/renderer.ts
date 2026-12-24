@@ -776,6 +776,9 @@ function drawDesk(ctx: CanvasRenderingContext2D, palette: PaletteColors): void {
   ctx.stroke();
 }
 
+/** How far the mouse sits in front of the paw, so its buttons stay visible. */
+const MOUSE_FORWARD_OFFSET = 12;
+
 function drawMouseAndPad(
   ctx: CanvasRenderingContext2D,
   s: MomongaState,
@@ -783,61 +786,71 @@ function drawMouseAndPad(
 ): void {
   // Oval mousepad
   ctx.save();
-  ctx.translate(MOUSEPAD_CENTER.x, MOUSEPAD_CENTER.y + 4);
+  ctx.translate(MOUSEPAD_CENTER.x, MOUSEPAD_CENTER.y + 10);
   ctx.rotate(-0.08);
   ctx.fillStyle = palette.mousepad;
   ctx.strokeStyle = 'rgba(43, 30, 28, 0.25)';
   ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.ellipse(0, 0, 38, 22, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 40, 25, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
   ctx.restore();
 
   // Mouse position follows cursor smoothly on the mousepad
   const mx = MOUSEPAD_CENTER.x + (s.smoothCursorX - 0.5) * 24;
-  const my = MOUSEPAD_CENTER.y + (s.smoothCursorY - 0.5) * 14 + s.mouseClickDip * 1.5;
+  const my =
+    MOUSEPAD_CENTER.y +
+    MOUSE_FORWARD_OFFSET +
+    (s.smoothCursorY - 0.5) * 14 +
+    s.mouseClickDip * 1.5;
 
   ctx.save();
   ctx.translate(mx, my);
-  ctx.rotate(-0.12);
+  ctx.rotate(-0.06);
+
+  const traceBody = () => {
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 17, 14, 0, 0, Math.PI * 2);
+  };
 
   ctx.fillStyle = palette.mouseBody;
+  traceBody();
+  ctx.fill();
+
+  // Pressed buttons light up, clipped to the mouse shape
+  if (s.mouseLeftDown || s.mouseRightDown) {
+    ctx.save();
+    traceBody();
+    ctx.clip();
+    ctx.fillStyle = palette.keyGlow;
+    if (s.mouseLeftDown) ctx.fillRect(-17, 0, 17, 14);
+    if (s.mouseRightDown) ctx.fillRect(0, 0, 17, 14);
+    ctx.restore();
+  }
+
   ctx.strokeStyle = palette.outline;
   ctx.lineWidth = 2.6;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 14, 11, 0, 0, Math.PI * 2);
-  ctx.fill();
+  traceBody();
   ctx.stroke();
 
-  if (s.mouseLeftDown) {
-    ctx.fillStyle = palette.keyGlow;
-    ctx.beginPath();
-    ctx.ellipse(-5, 3, 6, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  if (s.mouseRightDown) {
-    ctx.fillStyle = palette.keyGlow;
-    ctx.beginPath();
-    ctx.ellipse(5, 3, 6, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.strokeStyle = palette.outline;
+  // Button split
   ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.moveTo(-13, 0);
-  ctx.lineTo(13, 0);
+  ctx.moveTo(-17, 0);
+  ctx.lineTo(17, 0);
   ctx.moveTo(0, 0);
-  ctx.lineTo(0, 10.5);
+  ctx.lineTo(0, 13);
   ctx.stroke();
 
-  if (Math.abs(s.wheelPulse) > 0.1) {
-    ctx.fillStyle = palette.keyGlow;
-    ctx.beginPath();
-    ctx.arc(0, 4 + s.wheelPulse * 1.8, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
+  // Scroll wheel, which lights up and rolls while scrolling
+  const scrolling = Math.abs(s.wheelPulse) > 0.1;
+  ctx.fillStyle = scrolling || s.mouseMiddleDown ? palette.keyGlow : palette.keyCap;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.ellipse(0, 7 + s.wheelPulse * 1.5, 2.4, 3.4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
 
   ctx.restore();
 }
